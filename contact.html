@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact & Custom Order | WrapCraft Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+    <div id="site-header"></div>
+
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+            <span class="text-xs font-bold uppercase tracking-widest text-rose-900">Get In Touch</span>
+            <h1 class="font-serif-display text-4xl sm:text-5xl font-bold text-stone-900 mt-2">Book Custom Gift Packing
+            </h1>
+            <p class="text-stone-600 text-sm sm:text-base mt-3">
+                Fill out your gift details below—your inquiry will open directly in WhatsApp so our studio stylist can
+                share live photos and pricing right away.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+            <!-- Contact Info -->
+            <div class="lg:col-span-5 space-y-6 reveal">
+                <div class="bg-stone-900 text-white p-8 rounded-3xl shadow-lg">
+                    <h2 class="font-serif-display text-2xl font-bold text-amber-200 mb-4">WrapCraft Flagship Studio</h2>
+                    <div class="space-y-4 text-sm text-stone-300">
+                        <p><strong class="text-white block">Studio Address:</strong> M-42, Greater Kailash II, New
+                            Delhi, 110048</p>
+                        <p><strong class="text-white block">WhatsApp & Phone:</strong> +91 98765 43210</p>
+                        <p><strong class="text-white block">Email:</strong> orders@wrapcraftstudio.in</p>
+                        <p><strong class="text-white block">Studio Hours:</strong> Mon – Sun: 10:00 AM – 8:30 PM</p>
+                    </div>
+                    <button onclick="openQuickWhatsApp('Hi WrapCraft! I want to share my gift dimensions on WhatsApp.')"
+                        class="w-full mt-6 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-full transition">
+                        Chat Directly on WhatsApp
+                    </button>
+                </div>
+            </div>
+
+            <!-- WhatsApp Inquiry Form -->
+            <div class="lg:col-span-7 bg-white p-8 sm:p-10 rounded-3xl shadow-sm border border-stone-200/80 reveal">
+                <form id="whatsapp-contact-form" class="space-y-5">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1.5">Your Name *</label>
+                            <input id="c-name" type="text" required placeholder="Ananya Sharma"
+                                class="w-full border border-stone-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-rose-900" />
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1.5">Occasion *</label>
+                            <select id="c-occasion"
+                                class="w-full border border-stone-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-rose-900">
+                                <option>Wedding / Bridal Trousseau</option>
+                                <option>Birthday / Anniversary</option>
+                                <option>Festive (Diwali / Rakhi / Eid)</option>
+                                <option>Corporate / Bulk Event</option>
+                                <option>Baby Shower / Return Favors</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1.5">Preferred Packing Style</label>
+                            <select id="c-style"
+                                class="w-full border border-stone-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-rose-900">
+                                <option>Wedding & Trousseau Trunks/Platters</option>
+                                <option>Luxury Magnetic Rigid Boxes</option>
+                                <option>Japanese Furoshiki Fabric Wrap</option>
+                                <option>Hamper Baskets & Brass Urlis</option>
+                                <option>Eco-Kraft & Plantable Seed Paper</option>
+                                <option>Corporate Custom Boxes</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-stone-700 mb-1.5">Approx. Number of Gifts</label>
+                            <input id="c-qty" type="number" min="1" value="1"
+                                class="w-full border border-stone-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-rose-900" />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-stone-700 mb-1.5">Gift Details, Dimensions & City
+                            *</label>
+                        <textarea id="c-details" rows="4" required
+                            placeholder="Tell us what items need packing (e.g., 2 sarees, perfume set, dry fruit jars), preferred colors, and delivery city..."
+                            class="w-full border border-stone-300 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-rose-900"></textarea>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-4 rounded-xl shadow-md transition text-sm">
+                        Send Custom Inquiry via WhatsApp &rarr;
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script src="app.js"></script>
+    <script>
+        document.getElementById("whatsapp-contact-form").addEventListener("submit", (e) => {
+            e.preventDefault();
+            const name = document.getElementById("c-name").value.trim();
+            const occasion = document.getElementById("c-occasion").value;
+            const style = document.getElementById("c-style").value;
+            const qty = document.getElementById("c-qty").value;
+            const details = document.getElementById("c-details").value.trim();
+
+            const message = `Hello *${STORE_CONFIG.brandName}*! I have a custom gift packing inquiry:\n\n` +
+                `👤 *Name:* ${name}\n` +
+                `🎉 *Occasion:* ${occasion}\n` +
+                `🎀 *Packing Style:* ${style}\n` +
+                `📦 *Quantity:* ${qty}\n` +
+                `📝 *Gift Details:* ${details}`;
+
+            openQuickWhatsApp(message);
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>All Packing Designs | WrapCraft Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+    <div id="site-header"></div>
+
+    <!-- Page Banner -->
+    <section class="bg-stone-900 text-white py-14">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center reveal">
+            <span class="text-amber-300 text-xs font-bold uppercase tracking-widest">Complete Catalog</span>
+            <h1 class="font-serif-display text-4xl sm:text-5xl font-bold mt-2">All 28 Signature Packing Designs</h1>
+            <p class="text-stone-400 text-sm sm:text-base max-w-2xl mx-auto mt-3">
+                Filter by packing style, compare materials, and send any design straight to our WhatsApp order desk.
+            </p>
+        </div>
+    </section>
+
+    <!-- Filter & Search Controls -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-20">
+        <div
+            class="bg-white p-4 sm:p-6 rounded-2xl shadow-sm border border-stone-200/80 mb-10 flex flex-col lg:flex-row gap-4 justify-between items-center">
+            <!-- Style Pills -->
+            <div id="style-filters" class="flex flex-wrap gap-2 justify-center lg:justify-start">
+                <button data-style="All"
+                    class="filter-btn active bg-rose-900 text-white text-xs font-bold px-4 py-2 rounded-full transition">All
+                    Designs (28)</button>
+                <button data-style="Wedding & Trousseau"
+                    class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 text-xs font-semibold px-4 py-2 rounded-full transition">Wedding
+                    & Trousseau</button>
+                <button data-style="Luxury Rigid Boxes"
+                    class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 text-xs font-semibold px-4 py-2 rounded-full transition">Luxury
+                    Rigid Boxes</button>
+                <button data-style="Furoshiki Fabric Wrap"
+                    class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 text-xs font-semibold px-4 py-2 rounded-full transition">Furoshiki
+                    Fabric Wrap</button>
+                <button data-style="Hamper Baskets"
+                    class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 text-xs font-semibold px-4 py-2 rounded-full transition">Hamper
+                    Baskets</button>
+                <button data-style="Eco & Kraft"
+                    class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 text-xs font-semibold px-4 py-2 rounded-full transition">Eco
+                    & Kraft</button>
+                <button data-style="Corporate Gifting"
+                    class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 text-xs font-semibold px-4 py-2 rounded-full transition">Corporate
+                    Gifting</button>
+                <button data-style="Kids & Celebration"
+                    class="filter-btn bg-stone-100 text-stone-700 hover:bg-stone-200 text-xs font-semibold px-4 py-2 rounded-full transition">Kids
+                    & Celebration</button>
+            </div>
+
+            <!-- Search Input -->
+            <div class="w-full lg:w-72">
+                <input id="design-search" type="text" placeholder="Search velvet, silk, kraft, ring..."
+                    class="w-full border border-stone-300 rounded-full px-4 py-2 text-sm focus:outline-none focus:border-rose-900" />
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center mb-6">
+            <p id="results-count" class="text-sm font-semibold text-stone-600">Showing 28 packing designs</p>
+        </div>
+
+        <div id="all-designs-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-7"></div>
+    </section>
+
+    <div id="site-footer"></div>
+
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const grid = document.getElementById("all-designs-grid");
+            const countLabel = document.getElementById("results-count");
+            const searchInput = document.getElementById("design-search");
+            let activeStyle = "All";
+
+            function renderFiltered() {
+                const query = searchInput.value.toLowerCase().trim();
+                const filtered = PACKING_DESIGNS.filter(d => {
+                    const matchesStyle = activeStyle === "All" || d.style === activeStyle;
+                    const matchesQuery = d.name.toLowerCase().includes(query) || d.materials.toLowerCase().includes(query) || d.desc.toLowerCase().includes(query);
+                    return matchesStyle && matchesQuery;
+                });
+
+                countLabel.textContent = `Showing ${filtered.length} packing design${filtered.length === 1 ? "" : "s"}`;
+                grid.innerHTML = filtered.length
+                    ? filtered.map((item, idx) => createDesignCard(item, idx)).join("")
+                    : `<div class="col-span-full text-center py-16 text-stone-500">No packing designs matched your search. Try clearing filters.</div>`;
+                initAnimations();
+            }
+
+            document.querySelectorAll(".filter-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    document.querySelectorAll(".filter-btn").forEach(b => {
+                        b.classList.remove("bg-rose-900", "text-white", "font-bold");
+                        b.classList.add("bg-stone-100", "text-stone-700", "font-semibold");
+                    });
+                    btn.classList.remove("bg-stone-100", "text-stone-700", "font-semibold");
+                    btn.classList.add("bg-rose-900", "text-white", "font-bold");
+                    activeStyle = btn.dataset.style;
+                    renderFiltered();
+                });
+            });
+
+            searchInput.addEventListener("input", renderFiltered);
+            renderFiltered();
+        });
+    </script>
+</body>
+
+</html>

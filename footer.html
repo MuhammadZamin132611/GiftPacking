@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>footer</title>
+</head>
+
+<body>
+    <footer class="bg-stone-900 text-stone-300 pt-16 pb-8 mt-20">
+        <div
+            class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10 pb-12 border-b border-stone-800">
+            <div class="md:col-span-1">
+                <h3 data-brand-name class="font-serif-display text-2xl font-bold text-white mb-3">WrapCraft Studio</h3>
+                <p class="text-sm text-stone-400 leading-relaxed">Turning ordinary presents into unforgettable
+                    heirlooms. Doorstep gift pickup, bespoke wrapping, and direct delivery across India.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="index.html" class="hover:text-amber-300 transition">Home (Premium Collection)</a></li>
+                    <li><a href="designs.html" class="hover:text-amber-300 transition">All 28+ Packing Designs</a></li>
+                    <li><a href="service.html" class="hover:text-amber-300 transition">Packing Styles &amp; Services</a>
+                    </li>
+                    <li><a href="about.html" class="hover:text-amber-300 transition">Our Story &amp; Craft</a></li>
+                    <li><a href="contact.html" class="hover:text-amber-300 transition">Custom Quote &amp; Contact</a>
+                    </li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Packing Styles</h4>
+                <ul class="space-y-2 text-sm text-stone-400">
+                    <li>Wedding &amp; Bridal Trousseau</li>
+                    <li>Japanese Furoshiki Silk Wraps</li>
+                    <li>Luxury Magnetic Rigid Boxes</li>
+                    <li>Festive &amp; Brass Hamper Baskets</li>
+                    <li>Eco-Kraft &amp; Seed Paper Wraps</li>
+                    <li>Corporate Bulk Gifting</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4 text-sm uppercase tracking-wider">Direct WhatsApp Desk</h4>
+                <p data-store-address class="text-sm text-stone-400 mb-2">M-42, Greater Kailash II, New Delhi, 110048
+                </p>
+                <p class="text-sm text-stone-400 mb-4">Phone: <span data-store-phone>+91 98765 43210</span></p>
+                <button onclick="openQuickWhatsApp('Hi WrapCraft! I want to book a gift packing service.')"
+                    class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-semibold px-5 py-2.5 rounded-full transition">
+                    Message on WhatsApp
+                </button>
+            </div>
+        </div>
+        <div
+            class="max-w-7xl mx-auto px-4 pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-stone-500">
+            <p>&copy; <span id="footer-year"></span> <span data-brand-name>WrapCraft Studio</span>. All rights reserved.
+            </p>
+            <p class="mt-2 sm:mt-0">Instant Ordering via WhatsApp &bull; Same-Day Studio Wrapping Available</p>
+        </div>
+    </footer>
+
+    <!-- Floating WhatsApp Button -->
+    <button onclick="openQuickWhatsApp('Hello! I need help choosing a gift packing design.')" title="Order on WhatsApp"
+        class="fixed bottom-6 right-6 z-50 bg-emerald-600 hover:bg-emerald-700 text-white p-4 rounded-full shadow-2xl hover:scale-110 transition flex items-center gap-2">
+        <svg class="w-6 h-6 fill-current" viewBox="0 0 24 24">
+            <path
+                d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z" />
+        </svg>
+        <span class="hidden sm:inline text-sm font-bold pr-1">WhatsApp Order</span>
+    </button>
+
+    <!-- Quick Order Modal -->
+    <div id="order-modal"
+        class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl relative">
+            <button onclick="closeOrderModal()"
+                class="absolute top-4 right-4 text-stone-400 hover:text-stone-800 text-xl font-bold">&times;</button>
+            <span
+                class="text-xs uppercase tracking-wider font-bold text-rose-900 bg-rose-100 px-2.5 py-1 rounded-full">Instant
+                WhatsApp Order</span>
+            <h3 id="modal-design-name" class="font-serif-display text-2xl font-bold text-stone-900 mt-2"></h3>
+            <p id="modal-design-meta" class="text-sm text-stone-500 mb-4"></p>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Quantity (Boxes / Wraps)</label>
+                    <input id="modal-qty" type="number" min="1" value="1"
+                        class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-900">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Service Mode</label>
+                    <select id="modal-mode"
+                        class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-900">
+                        <option value="Send Empty Box/Wrap Material">Deliver Empty Box / Wrap Material to Me</option>
+                        <option value="Doorstep Gift Pickup & Packing">Pick Up My Gift &amp; Pack It</option>
+                        <option value="Drop Gift at Studio">I Will Drop Gift at Studio</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-stone-700 mb-1">Gift Tag Message / Custom Note
+                        (Optional)</label>
+                    <input id="modal-note" type="text" placeholder="e.g., Happy Anniversary Rohan & Priya!"
+                        class="w-full border border-stone-300 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-rose-900">
+                </div>
+            </div>
+
+            <button id="modal-confirm-btn"
+                class="w-full mt-5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2">
+                Send Order on WhatsApp &rarr;
+            </button>
+        </div>
+    </div>
+
+</body>
+
+</html>
